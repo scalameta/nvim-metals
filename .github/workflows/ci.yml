@@ -26,9 +26,9 @@ jobs:
         echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       env:
-        VERSION: "0.30.1"
+        VERSION: "0.33.0"
         # shashum -a 256 selene-<version>-linux.zip
-        SHA256_CHECKSUM: "c8c0f2102cb37e5e3ee2c984b51946b8ea8cf7804b5ea067afdb42fd2b95ff6e"
+        SHA256_CHECKSUM: "713a9c35758e51ca008a00f6fdc2bdfe36504a04212f06e63013fa5a6fe41168"
 
     - name: Run selene
       run: make lint
@@ -43,7 +43,7 @@ jobs:
       uses: JohnnyMorganz/stylua-action@v5.0.0
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
-        version: 2.4.0
+        version: 2.6.0
         args: --check lua/
 
   test:
@@ -52,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        neovim_version: ['v0.12.3', 'nightly']
+        neovim_version: ['v0.12.7', 'nightly']
 
     steps:
       - uses: actions/checkout@v7
@@ -91,7 +91,7 @@ jobs:
       - name: Install Luarocks
         uses: hishamhm/gh-actions-luarocks@master
         with:
-          luarocksVersion: "3.12.2"
+          luarocksVersion: "3.13.0"
 
       - name: Clear nvim-metals cache
         run: rm -rf ~/.cache/nvim/nvim-metals/
